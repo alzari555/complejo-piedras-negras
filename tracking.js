@@ -14,9 +14,9 @@
     // Ejemplo GA4: "G-XXXXXXXXXX"
     ga4Id: "",
     // Ejemplo Google Ads: "AW-XXXXXXXXXX"
-    googleAdsId: "",
+    googleAdsId: "AW-18643544209",
     // Ejemplo conversión de WhatsApp: "AW-XXXXXXXXXX/abcDEF123456"
-    whatsappConversionLabel: "",
+    whatsappConversionLabel: "AW-18643544209/mXIeCMPcj9AdEJHR97lF",
     // Ejemplo conversión de Booking: "AW-XXXXXXXXXX/xyzUVW789012"
     bookingConversionLabel: "",
     // Cambiá a true solo durante pruebas para ver logs en consola
