@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alzari555.github.io/complejo-piedras-negras/sitemap.xml
