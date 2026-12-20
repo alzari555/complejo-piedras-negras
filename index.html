@@ -40,10 +40,6 @@
   }
   </script>
 
-  <!-- =========================================================
-       TRACKERS: Activá solo los que necesites (ver README.md)
-       ========================================================= -->
-
   <!-- Google Tag Manager (GTM-5T86XRGR) + Google Ads Tag (AW-18643544209) -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -56,31 +52,9 @@
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5T86XRGR"></script>
   <!-- End Google Tag Manager & Google Ads Tag -->
 
-  <!-- [OPCION 2] Google Tag (GA4 + Google Ads) — Descomentar y reemplazar IDs
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
-    gtag('config', 'AW-XXXXXXXXXX');
-  </script>
-  -->
-
-  <!-- [OPCION 3] Meta Pixel (Opcional) — Descomentar y reemplazar TU_PIXEL_ID
-  <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', 'TU_PIXEL_ID');
-    fbq('track', 'PageView');
-  </script>
-  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/img/hero.jpg">
   <link rel="stylesheet" href="styles.css">
@@ -93,276 +67,231 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#inicio" class="brand" aria-label="Cabañas Piedras Negras — Inicio">
-        <span class="brand-name">Cabañas Piedras Negras</span>
-        <span class="brand-loc">Villa del Lago · Villa Carlos Paz</span>
-      </a>
-      <a
-        href="https://wa.me/5493541621331?text=Hola%2C%20vi%20Caba%C3%B1as%20Piedras%20Negras%20y%20quiero%20consultar%20disponibilidad%20y%20promociones%20para%20Temporada%202027."
-        class="header-cta"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-track="whatsapp_click"
-        data-channel="whatsapp"
-        data-placement="header"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.08c-.25.7-1.45 1.33-2 1.42-.51.08-1.17.12-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.19.01.44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.18 1.42z"/>
-        </svg>
-        WhatsApp
-      </a>
+      <a href="#inicio" class="brand">Cabañas Piedras Negras</a>
+      <nav class="header-nav" aria-label="Navegación principal">
+        <div class="nav-links">
+          <a href="#tarifas">Tarifas</a>
+          <a href="#fotos">Fotos</a>
+          <a href="#info">Info</a>
+        </div>
+        <a
+          href="https://wa.me/5493541621331?text=Hola%2C%20vi%20Caba%C3%B1as%20Piedras%20Negras%20y%20quiero%20consultar%20disponibilidad%20y%20promociones%20para%20Temporada%202027."
+          class="header-wa"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="whatsapp_click"
+          data-channel="whatsapp"
+          data-placement="header"
+        >WhatsApp</a>
+      </nav>
     </div>
   </header>
 
   <main id="inicio">
-    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-media">
-          <img
-            src="assets/img/hero.jpg"
-            alt="Fachada de piedra y galería techada de Cabañas Piedras Negras rodeada de verde en Villa Carlos Paz"
-            width="1024"
-            height="768"
-            fetchpriority="high"
-          >
-        </div>
-
         <div class="hero-content">
-          <span class="hero-badge">Temporada 2027 · Tarifas de lanzamiento</span>
+          <p class="hero-place">Villa del Lago, Villa Carlos Paz · Temporada 2027</p>
           <h1 class="hero-title">Cabañas Piedras Negras</h1>
-          <p class="hero-location">Villa del Lago – Villa Carlos Paz, Córdoba</p>
           <p class="hero-lead">
-            Disfrutá unos días de descanso rodeado de naturaleza y tranquilidad.
-            Para consultas y reservas, escribinos directamente por WhatsApp.
+            Cabañas de piedra y ladrillo rodeadas de verde, con pileta, quincho y unidades donde
+            aceptamos mascotas. Reservando directo por WhatsApp evitás comisiones de Booking.com y
+            tenés <em>5% de descuento en estadías de 5 noches o más</em>.
           </p>
 
-          <div class="promo-callout" role="note">
-            <strong>Promociones y descuentos por contacto directo</strong>
-            <p>
-              Al reservar directo por WhatsApp evitás comisiones de plataformas como Booking.com
-              y accedés a nuestras tarifas de lanzamiento más un <strong>5% de descuento en estadías de 5 noches o más</strong>.
-            </p>
-          </div>
-
-          <div class="cta-group">
+          <div class="actions">
             <a
               href="https://wa.me/5493541621331?text=Hola%2C%20vi%20Caba%C3%B1as%20Piedras%20Negras%20y%20quiero%20consultar%20disponibilidad%20y%20promociones%20para%20Temporada%202027."
-              class="btn btn-wa"
+              class="btn btn-primary"
               target="_blank"
               rel="noopener noreferrer"
               data-track="whatsapp_click"
               data-channel="whatsapp"
               data-placement="hero"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.08c-.25.7-1.45 1.33-2 1.42-.51.08-1.17.12-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.19.01.44-.07.68.52.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.18 1.42z"/>
-              </svg>
-              Consultar por WhatsApp
-            </a>
+            >Consultar por WhatsApp</a>
             <a
               href="https://www.booking.com/hotel/ar/complejo-piedras-negras.es.html"
-              class="btn btn-booking"
+              class="btn btn-secondary"
               target="_blank"
               rel="noopener noreferrer"
               data-track="booking_click"
               data-channel="booking"
               data-placement="hero"
-            >
-              Ver en Booking.com
-            </a>
+            >Ver en Booking.com</a>
           </div>
-          <p class="btn-note">
-            Atención directa por WhatsApp: +54 9 3541 62-1331 · También podés ver la publicación en Booking.com.
+          <p class="hero-contact-note">
+            Atención directa: <a href="https://wa.me/5493541621331" target="_blank" rel="noopener noreferrer">+54 9 3541 62-1331</a>
           </p>
         </div>
+
+        <figure class="hero-media">
+          <img
+            src="assets/img/hero.jpg"
+            alt="Galería y frente en ladrillo visto de cabaña El Aromito rodeada de piedra natural y flores en Cabañas Piedras Negras"
+            width="1024"
+            height="768"
+            fetchpriority="high"
+          >
+        </figure>
       </div>
     </section>
 
-    <!-- Tarifas Temporada 2027 -->
-    <section class="section section-alt" id="tarifas">
+    <section class="section" id="tarifas">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Temporada 2027</span>
-          <h2 class="section-title">Tarifas por noche y por unidad</h2>
-          <p class="section-subtitle">
-            Valores de lanzamiento reservando de forma directa por WhatsApp.
-          </p>
-        </div>
+        <h2 class="section-heading">Tarifas por noche y por unidad</h2>
+        <p class="section-intro">
+          Valores de lanzamiento para Temporada 2027 por contacto directo.
+        </p>
 
-        <div class="rates-grid">
-          <article class="rate-card">
-            <div class="rate-card-head">
-              <h3 class="rate-title">Cabaña Monoambiente</h3>
-              <p class="rate-capacity">Ideal para parejas</p>
+        <div class="rate-list">
+          <article class="rate-row">
+            <div>
+              <h3 class="rate-name">Cabaña Monoambiente</h3>
+              <p class="rate-detail">Ideal para parejas. Sin niños ni mascotas.</p>
             </div>
-            <div class="rate-price">
-              <span class="rate-amount">$95.000</span>
-              <span class="rate-unit">/ noche</span>
+            <div class="rate-side">
+              <div class="rate-price">$95.000<span>/ noche</span></div>
+              <a
+                href="https://wa.me/5493541621331?text=Hola%2C%20quiero%20consultar%20disponibilidad%20y%20promociones%20para%20Caba%C3%B1a%20Monoambiente%20%28Temporada%202027%29."
+                class="inline-cta"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="whatsapp_click"
+                data-channel="whatsapp"
+                data-placement="rate_card"
+                data-unit="monoambiente"
+              >Consultar →</a>
             </div>
-            <p class="rate-desc">
-              Ideal para parejas, sin niños ni mascotas.
-            </p>
-            <a
-              href="https://wa.me/5493541621331?text=Hola%2C%20quiero%20consultar%20disponibilidad%20y%20promociones%20para%20Caba%C3%B1a%20Monoambiente%20%28Temporada%202027%29."
-              class="btn btn-wa btn-sm"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="whatsapp_click"
-              data-channel="whatsapp"
-              data-placement="rate_card"
-              data-unit="monoambiente"
-            >Consultar Monoambiente</a>
           </article>
 
-          <article class="rate-card featured">
-            <div class="rate-card-head">
-              <h3 class="rate-title">El Molle / El Aromito</h3>
-              <p class="rate-capacity">Hasta 4 personas</p>
+          <article class="rate-row">
+            <div>
+              <h3 class="rate-name">El Molle / El Aromito</h3>
+              <p class="rate-detail">Hasta 4 personas. Acepta mascotas pequeñas o medianas.</p>
             </div>
-            <div class="rate-price">
-              <span class="rate-amount">$130.000</span>
-              <span class="rate-unit">/ noche</span>
+            <div class="rate-side">
+              <div class="rate-price">$130.000<span>/ noche</span></div>
+              <a
+                href="https://wa.me/5493541621331?text=Hola%2C%20quiero%20consultar%20disponibilidad%20y%20promociones%20para%20El%20Molle%20%2F%20El%20Aromito%20%28Temporada%202027%29."
+                class="inline-cta"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="whatsapp_click"
+                data-channel="whatsapp"
+                data-placement="rate_card"
+                data-unit="molle_aromito"
+              >Consultar →</a>
             </div>
-            <p class="rate-desc">
-              Capacidad hasta 4 personas. Acepta mascotas pequeñas o medianas.
-            </p>
-            <a
-              href="https://wa.me/5493541621331?text=Hola%2C%20quiero%20consultar%20disponibilidad%20y%20promociones%20para%20El%20Molle%20%2F%20El%20Aromito%20%28Temporada%202027%29."
-              class="btn btn-wa btn-sm"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="whatsapp_click"
-              data-channel="whatsapp"
-              data-placement="rate_card"
-              data-unit="molle_aromito"
-            >Consultar El Molle / El Aromito</a>
           </article>
 
-          <article class="rate-card">
-            <div class="rate-card-head">
-              <h3 class="rate-title">Cabaña Principal</h3>
-              <p class="rate-capacity">Hasta 5 personas (opción 6)</p>
+          <article class="rate-row">
+            <div>
+              <h3 class="rate-name">Cabaña Principal</h3>
+              <p class="rate-detail">Habitación privada. Hasta 5 personas, extensible a 6. Acepta mascotas pequeñas o medianas.</p>
             </div>
-            <div class="rate-price">
-              <span class="rate-amount">$145.000</span>
-              <span class="rate-unit">/ noche</span>
+            <div class="rate-side">
+              <div class="rate-price">$145.000<span>/ noche</span></div>
+              <a
+                href="https://wa.me/5493541621331?text=Hola%2C%20quiero%20consultar%20disponibilidad%20y%20promociones%20para%20Caba%C3%B1a%20Principal%20%28Temporada%202027%29."
+                class="inline-cta"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="whatsapp_click"
+                data-channel="whatsapp"
+                data-placement="rate_card"
+                data-unit="principal"
+              >Consultar →</a>
             </div>
-            <p class="rate-desc">
-              Habitación privada. Hasta 5 personas, con posibilidad de extender a 6.
-            </p>
-            <a
-              href="https://wa.me/5493541621331?text=Hola%2C%20quiero%20consultar%20disponibilidad%20y%20promociones%20para%20Caba%C3%B1a%20Principal%20%28Temporada%202027%29."
-              class="btn btn-wa btn-sm"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="whatsapp_click"
-              data-channel="whatsapp"
-              data-placement="rate_card"
-              data-unit="principal"
-            >Consultar Cabaña Principal</a>
           </article>
         </div>
 
-        <div class="promo-strip">
-          5% de descuento en reservas de 5 noches o más contactando de forma directa por WhatsApp.
-        </div>
+        <p class="rates-footnote">
+          <strong>Descuento por estadía:</strong> 5% off en reservas de 5 noches o más contactando directo por WhatsApp.
+        </p>
       </div>
     </section>
 
-    <!-- Galería -->
     <section class="section" id="fotos">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Galería</span>
-          <h2 class="section-title">Conocé el complejo</h2>
-          <p class="section-subtitle">
-            Tocá cualquier imagen para ampliarla.
-          </p>
-        </div>
+        <h2 class="section-heading">El complejo en fotos</h2>
+        <p class="section-intro">Tocá cualquier foto para verla más grande.</p>
 
         <div class="gallery-grid">
-          <button type="button" class="gallery-item" aria-label="Ampliar foto: Entrada de cabaña El Aromito">
-            <img src="assets/img/galeria-1.jpg" alt="Entrada y galería de cabaña El Aromito en ladrillo visto rodeada de piedra natural y jardín" loading="lazy" width="1024" height="768">
+          <button type="button" class="gallery-item" aria-label="Ampliar foto: Pileta con deck de madera y vista a las sierras">
+            <img src="assets/img/galeria-1.jpg" alt="Pileta rodeada de deck de madera, reposeras, sombrilla y vista a las sierras de Villa Carlos Paz" loading="lazy" width="1024" height="768">
           </button>
-          <button type="button" class="gallery-item" aria-label="Ampliar foto: Dormitorio con cama matrimonial y cama individual">
-            <img src="assets/img/galeria-2.jpg" alt="Dormitorio con cama matrimonial, cama individual, ropa de cama y juego de toallas" loading="lazy" width="1024" height="768">
+          <button type="button" class="gallery-item" aria-label="Ampliar foto: Cabaña de dos plantas rodeada de vegetación">
+            <img src="assets/img/galeria-2.jpg" alt="Cabaña de dos plantas en ladrillo visto y madera rodeada de vegetación" loading="lazy" width="1024" height="768">
           </button>
-          <button type="button" class="gallery-item" aria-label="Ampliar foto: Parque arbolado y pileta cercada">
-            <img src="assets/img/galeria-3.jpg" alt="Vista del parque arbolado, sendero de piedra y sector de pileta cercada en el complejo" loading="lazy" width="1024" height="768">
+          <button type="button" class="gallery-item" aria-label="Ampliar foto: Interior luminoso con ventanales y vista serrana">
+            <img src="assets/img/galeria-3.jpg" alt="Interior luminoso de la cabaña con ventanales hacia las sierras, mesa de madera y toallas" loading="lazy" width="1024" height="768">
           </button>
-          <button type="button" class="gallery-item" aria-label="Ampliar foto: Espacio verde con mesa de jardín">
-            <img src="assets/img/galeria-4.jpg" alt="Espacio de descanso con mesa y bancos de jardín bajo los árboles junto a la pileta" loading="lazy" width="1024" height="768">
+          <button type="button" class="gallery-item" aria-label="Ampliar foto: Dormitorio matrimonial en ladrillo visto">
+            <img src="assets/img/galeria-4.jpg" alt="Dormitorio matrimonial en ladrillo visto con respaldo de madera rústica, sábanas blancas y toallas" loading="lazy" width="1024" height="768">
           </button>
-          <button type="button" class="gallery-item" aria-label="Ampliar foto: Dormitorio familiar con cucheta">
-            <img src="assets/img/galeria-5.jpg" alt="Dormitorio familiar con cucheta de madera, ropa de cama y toallas incluidas" loading="lazy" width="1024" height="768">
+          <button type="button" class="gallery-item" aria-label="Ampliar foto: Parque arbolado con mesa de jardín junto a la pileta">
+            <img src="assets/img/galeria-5.jpg" alt="Parque arbolado con mesa de jardín bajo la sombra y la pileta al fondo" loading="lazy" width="1024" height="768">
           </button>
-          <button type="button" class="gallery-item" aria-label="Ampliar foto: Cocina comedor equipada">
-            <img src="assets/img/galeria-6.jpg" alt="Cocina comedor equipada con heladera, horno eléctrico, mesada y mesa de madera" loading="lazy" width="1024" height="768">
+          <button type="button" class="gallery-item" aria-label="Ampliar foto: Quincho techado con mesa y bancos de madera">
+            <img src="assets/img/galeria-6.jpg" alt="Quincho techado con mesa y bancos de madera rodeado de verde" loading="lazy" width="1024" height="768">
           </button>
         </div>
 
-        <div class="gallery-footer">
+        <p class="gallery-more">
           <a
             href="https://imgur.com/a/MZdgNW1"
-            class="btn btn-outline btn-sm"
+            class="inline-cta"
             target="_blank"
             rel="noopener noreferrer"
             data-track="gallery_external_click"
             data-channel="imgur"
             data-placement="gallery"
-          >Ver álbum completo de fotos</a>
+          >Ver álbum completo de fotos →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="info">
+      <div class="container info-grid">
+        <div>
+          <h2 class="section-heading">Qué incluye</h2>
+          <ul class="ruled-list">
+            <li><strong>Mascotas pequeñas y medianas permitidas</strong> (excepto en cabañas monoambiente).</li>
+            <li>Acceso a pileta y quincho.</li>
+            <li>Aire acondicionado y WiFi.</li>
+            <li>Estacionamiento semitechado dentro del complejo, cerrado con portón de seguridad.</li>
+            <li>Sábanas y toallas incluidas.</li>
+          </ul>
+          <p class="info-note">
+            <strong>Aclaración:</strong> no ofrecemos desayuno y las unidades no cuentan con TV.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="section-heading">Cómo reservar</h2>
+          <ul class="ruled-list">
+            <li>Seña del <strong>30% del total</strong>. El saldo se abona al ingresar.</li>
+            <li>La seña no se devuelve; si no podés viajar, queda como saldo a favor para reprogramar (sujeto a disponibilidad).</li>
+            <li>Estadías de <strong>5 noches o más</strong> tienen un <strong>5% de descuento</strong>.</li>
+            <li>Medios de pago: efectivo o transferencia bancaria.</li>
+            <li>La reserva se confirma cuando se acredita la seña.</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Servicios y cómo reservar -->
-    <section class="section section-alt" id="info">
-      <div class="container two-col">
-        <div class="card-panel">
-          <span class="section-eyebrow">Comodidades</span>
-          <h2 class="section-title">Servicios incluidos</h2>
-          <ul class="feature-list">
-            <li><span class="icon-dot" aria-hidden="true">✓</span><span>Aire acondicionado y WiFi.</span></li>
-            <li><span class="icon-dot" aria-hidden="true">✓</span><span>Ropa de cama y toallas.</span></li>
-            <li><span class="icon-dot" aria-hidden="true">✓</span><span>Acceso a pileta y quincho.</span></li>
-            <li><span class="icon-dot" aria-hidden="true">✓</span><span>Estacionamiento semitechado dentro del complejo, cerrado con portón de seguridad.</span></li>
-            <li><span class="icon-dot" aria-hidden="true">✓</span><span>Mascotas pequeñas/medianas, excepto en cabañas monoambiente.</span></li>
-          </ul>
-          <div class="important-note">
-            <strong>Importante:</strong> no ofrecemos desayuno y las unidades no cuentan con TV.
-          </div>
-        </div>
-
-        <div class="card-panel">
-          <span class="section-eyebrow">Condiciones</span>
-          <h2 class="section-title">¿Cómo reservar?</h2>
-          <ul class="feature-list">
-            <li><span class="icon-dot amber" aria-hidden="true">1</span><span>Seña del <strong>30% del total</strong>. El saldo se abona al ingresar.</span></li>
-            <li><span class="icon-dot amber" aria-hidden="true">2</span><span>La seña no se devuelve. Si no podés viajar, queda como saldo a favor para reprogramar, sujeto a disponibilidad.</span></li>
-            <li><span class="icon-dot amber" aria-hidden="true">3</span><span>Reservaciones de <strong>5 noches o más</strong> tienen un <strong>5% de descuento</strong>.</span></li>
-          </ul>
-          <div class="payment-box">
-            <p><strong>Medios de pago:</strong> efectivo o transferencia bancaria.</p>
-            <p><strong>Confirmación:</strong> la reserva se confirma cuando se acredita la seña.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cierre CTA -->
     <section class="section">
       <div class="container">
-        <div class="cta-banner">
-          <h2>Reservá directo y ahorrá en tu estadía</h2>
-          <p>
-            Consultá fechas disponibles para Temporada 2027 por WhatsApp para acceder a nuestras
-            promociones y descuentos por contacto directo, o revisá la ficha en Booking.com.
+        <div class="closing">
+          <h2 class="section-heading">Consultá disponibilidad</h2>
+          <p class="section-intro">
+            Escribinos directo por WhatsApp para cotizar tu fecha con tarifa directa y promociones
+            de lanzamiento, o revisá la publicación en Booking.com.
           </p>
-          <div class="cta-group">
+          <div class="actions">
             <a
               href="https://wa.me/5493541621331?text=Hola%2C%20vi%20Caba%C3%B1as%20Piedras%20Negras%20y%20quiero%20consultar%20fechas%20y%20descuentos%20por%20contacto%20directo."
-              class="btn btn-wa"
+              class="btn btn-primary"
               target="_blank"
               rel="noopener noreferrer"
               data-track="whatsapp_click"
@@ -371,7 +300,7 @@
             >Escribir por WhatsApp</a>
             <a
               href="https://www.booking.com/hotel/ar/complejo-piedras-negras.es.html"
-              class="btn btn-booking"
+              class="btn btn-secondary"
               target="_blank"
               rel="noopener noreferrer"
               data-track="booking_click"
@@ -387,12 +316,11 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-meta">
-        <p class="footer-title">Cabañas Piedras Negras · Inmobiliaria Rondot</p>
-        <p>Villa del Lago – Villa Carlos Paz, Córdoba, Argentina</p>
-        <p>WhatsApp directo: <a href="https://wa.me/5493541621331" target="_blank" rel="noopener noreferrer">+54 9 3541 62-1331</a></p>
+        <p class="footer-brand">Cabañas Piedras Negras · Inmobiliaria Rondot</p>
+        <p>Villa del Lago – Villa Carlos Paz, Córdoba, Argentina · <a href="https://wa.me/5493541621331" target="_blank" rel="noopener noreferrer">+54 9 3541 62-1331</a></p>
       </div>
       <div class="footer-links">
-        <a href="#tarifas">Tarifas 2027</a>
+        <a href="#tarifas">Tarifas</a>
         <a href="#fotos">Fotos</a>
         <a href="privacidad.html">Política de Privacidad</a>
       </div>
