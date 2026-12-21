@@ -75,7 +75,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/img/hero.jpg?v=3">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -85,13 +85,13 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#inicio" class="brand">Cabañas Piedras Negras</a>
+      <a href="#inicio" class="brand brand-hide-mobile">Cabañas Piedras Negras</a>
       <nav class="header-nav" aria-label="Navegación principal">
         <div class="nav-links">
           <a href="#tarifas">Tarifas</a>
-          <a href="#fotos">Fotos</a>
           <a href="#info">Info</a>
-          <a href="#ubicacion">Ubicación</a>
+          <a href="#fotos">Fotos</a>
+          <a href="#ubicacion">Mapa</a>
         </div>
         <a
           href="https://wa.me/5493541621331?text=Hola%2C%20vi%20Caba%C3%B1as%20Piedras%20Negras%20y%20quiero%20consultar%20disponibilidad%20y%20promociones%20para%20Temporada%202027."
@@ -144,13 +144,15 @@
         </div>
 
         <figure class="hero-media">
-          <img
-            src="assets/img/hero.jpg?v=3"
-            alt="Galería y frente en ladrillo visto de cabaña El Aromito rodeada de piedra natural y flores en Cabañas Piedras Negras"
-            width="1024"
-            height="768"
-            fetchpriority="high"
-          >
+          <button type="button" class="gallery-item hero-photo-btn" aria-label="Ampliar foto: Frente de cabaña El Aromito">
+            <img
+              src="assets/img/hero.jpg?v=3"
+              alt="Galería y frente en ladrillo visto de cabaña El Aromito rodeada de piedra natural y flores en Cabañas Piedras Negras"
+              width="1024"
+              height="768"
+              fetchpriority="high"
+            >
+          </button>
         </figure>
       </div>
     </section>
@@ -230,12 +232,44 @@
       </div>
     </section>
 
+    <section class="section" id="info">
+      <div class="container info-grid">
+        <div>
+          <h2 class="section-heading">Qué incluye</h2>
+          <ul class="ruled-list">
+            <li><strong>Mascotas pequeñas y medianas permitidas</strong> (excepto en cabañas monoambiente).</li>
+            <li>Acceso a pileta y quincho.</li>
+            <li>Aire acondicionado y WiFi.</li>
+            <li>Estacionamiento semitechado dentro del complejo, cerrado con portón de seguridad.</li>
+            <li>Sábanas y toallas incluidas.</li>
+          </ul>
+          <p class="info-note">
+            <strong>Aclaración:</strong> no ofrecemos desayuno y las unidades no cuentan con TV.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="section-heading">Cómo reservar</h2>
+          <ul class="ruled-list">
+            <li>Seña del <strong>30% del total</strong>. El saldo se abona al ingresar.</li>
+            <li>La seña no se devuelve; si no podés viajar, queda como saldo a favor para reprogramar (sujeto a disponibilidad).</li>
+            <li>Estadías de <strong>5 noches o más</strong> tienen un <strong>5% de descuento</strong>.</li>
+            <li>Medios de pago: efectivo o transferencia bancaria.</li>
+            <li>La reserva se confirma cuando se acredita la seña.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="fotos">
       <div class="container">
         <h2 class="section-heading">El complejo en fotos</h2>
         <p class="section-intro">Tocá cualquier foto para verla más grande.</p>
 
         <div class="gallery-grid">
+          <button type="button" class="gallery-item gallery-item-mobile-hero" aria-label="Ampliar foto: Frente de cabaña El Aromito">
+            <img src="assets/img/hero.jpg?v=3" alt="Galería y frente en ladrillo visto de cabaña El Aromito rodeada de piedra natural y flores en Cabañas Piedras Negras" loading="lazy" width="1024" height="768">
+          </button>
           <button type="button" class="gallery-item" aria-label="Ampliar foto: Pileta con deck de madera y vista a las sierras">
             <img src="assets/img/galeria-1.jpg?v=3" alt="Pileta rodeada de deck de madera, reposeras, sombrilla y vista a las sierras de Villa Carlos Paz" loading="lazy" width="1024" height="768">
           </button>
@@ -267,35 +301,6 @@
             data-placement="gallery"
           >Ver álbum completo de fotos →</a>
         </p>
-      </div>
-    </section>
-
-    <section class="section" id="info">
-      <div class="container info-grid">
-        <div>
-          <h2 class="section-heading">Qué incluye</h2>
-          <ul class="ruled-list">
-            <li><strong>Mascotas pequeñas y medianas permitidas</strong> (excepto en cabañas monoambiente).</li>
-            <li>Acceso a pileta y quincho.</li>
-            <li>Aire acondicionado y WiFi.</li>
-            <li>Estacionamiento semitechado dentro del complejo, cerrado con portón de seguridad.</li>
-            <li>Sábanas y toallas incluidas.</li>
-          </ul>
-          <p class="info-note">
-            <strong>Aclaración:</strong> no ofrecemos desayuno y las unidades no cuentan con TV.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="section-heading">Cómo reservar</h2>
-          <ul class="ruled-list">
-            <li>Seña del <strong>30% del total</strong>. El saldo se abona al ingresar.</li>
-            <li>La seña no se devuelve; si no podés viajar, queda como saldo a favor para reprogramar (sujeto a disponibilidad).</li>
-            <li>Estadías de <strong>5 noches o más</strong> tienen un <strong>5% de descuento</strong>.</li>
-            <li>Medios de pago: efectivo o transferencia bancaria.</li>
-            <li>La reserva se confirma cuando se acredita la seña.</li>
-          </ul>
-        </div>
       </div>
     </section>
 
