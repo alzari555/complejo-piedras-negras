@@ -421,6 +421,25 @@ a {
   font-weight: 500;
 }
 
+/* Map Embed */
+.map-frame {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 340px;
+  border: 0;
+  display: block;
+}
+
+.map-more {
+  margin: 18px 0 0;
+}
+
 /* Closing Section */
 .closing {
   max-width: 600px;
@@ -661,6 +680,10 @@ a {
   .info-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 56px;
+  }
+
+  .map-frame iframe {
+    height: 400px;
   }
 
   .legal-card {

@@ -31,6 +31,12 @@
       "addressRegion": "Córdoba",
       "addressCountry": "AR"
     },
+    "hasMap": "https://www.google.com/maps/place/Piedras+Negras+Caba%C3%B1as/data=!4m10!3m9!1s0x942d6640d6777c71:0x4086457600ad7ac8!5m2!4m1!1i2!8m2!3d-31.3950053!4d-64.5015763!16s%2Fg%2F1hc3y0qbw!19sChIJcXx31kBmLZQRyHqtAHZFhkA?hl=es-419",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -31.3950053,
+      "longitude": -64.5015763
+    },
     "amenityFeature": [
       { "@type": "LocationFeatureSpecification", "name": "Aire acondicionado", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "WiFi", "value": true },
@@ -69,7 +75,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/img/hero.jpg?v=3">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -85,6 +91,7 @@
           <a href="#tarifas">Tarifas</a>
           <a href="#fotos">Fotos</a>
           <a href="#info">Info</a>
+          <a href="#ubicacion">Ubicación</a>
         </div>
         <a
           href="https://wa.me/5493541621331?text=Hola%2C%20vi%20Caba%C3%B1as%20Piedras%20Negras%20y%20quiero%20consultar%20disponibilidad%20y%20promociones%20para%20Temporada%202027."
@@ -292,6 +299,37 @@
       </div>
     </section>
 
+    <section class="section" id="ubicacion">
+      <div class="container">
+        <h2 class="section-heading">Ubicación y reseñas</h2>
+        <p class="section-intro">
+          Estamos en Villa del Lago, Villa Carlos Paz. Podés consultar el mapa, las reseñas de huéspedes y más fotos del complejo en Google Maps.
+        </p>
+
+        <div class="map-frame">
+          <iframe
+            src="https://maps.google.com/maps?q=Piedras+Negras+Caba%C3%B1as,+Villa+Carlos+Paz&ll=-31.3950053,-64.5015763&z=16&hl=es&output=embed"
+            title="Ubicación de Cabañas Piedras Negras en Villa del Lago, Villa Carlos Paz"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <p class="map-more">
+          <a
+            href="https://www.google.com/maps/place/Piedras+Negras+Caba%C3%B1as/data=!4m10!3m9!1s0x942d6640d6777c71:0x4086457600ad7ac8!5m2!4m1!1i2!8m2!3d-31.3950053!4d-64.5015763!16s%2Fg%2F1hc3y0qbw!19sChIJcXx31kBmLZQRyHqtAHZFhkA?hl=es-419"
+            class="inline-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="maps_click"
+            data-channel="google_maps"
+            data-placement="location_section"
+          >Ver reseñas y fotos en Google Maps →</a>
+        </p>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="closing">
@@ -334,6 +372,7 @@
       <div class="footer-links">
         <a href="#tarifas">Tarifas</a>
         <a href="#fotos">Fotos</a>
+        <a href="#ubicacion">Ubicación</a>
         <a href="privacidad.html">Política de Privacidad</a>
       </div>
     </div>
