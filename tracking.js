@@ -230,12 +230,64 @@
     });
   }
 
+  function initXmasGift() {
+    var box = document.getElementById("xmas-gift");
+    if (!box) return;
+
+    var trigger = box.querySelector(".xmas-gift-trigger");
+    var reveal = document.getElementById("xmas-gift-reveal");
+    var soldOut = document.getElementById("xmas-gift-soldout");
+    if (!trigger || !reveal) return;
+
+    var previewSoldOut = false;
+    try {
+      previewSoldOut = new URLSearchParams(window.location.search).get("navidad") === "0";
+    } catch (e) {
+      previewSoldOut = false;
+    }
+
+    var promoActive = window.PROMO_NAVIDAD_ACTIVA !== false && !previewSoldOut;
+    if (!promoActive) {
+      box.classList.add("is-sold-out");
+      if (soldOut) soldOut.hidden = false;
+
+      var xmasTags = document.querySelectorAll(".rate-tag-xmas");
+      xmasTags.forEach(function (tag) {
+        tag.className = "rate-tag rate-tag-muted";
+        tag.textContent = "Navidad completa";
+      });
+
+      var footnote = document.querySelector(".rates-footnote-xmas");
+      if (footnote) {
+        footnote.classList.add("is-sold-out");
+        var closedLabel = footnote.querySelector(".xmas-footnote-closed");
+        if (closedLabel) closedLabel.hidden = false;
+      }
+      return;
+    }
+
+    var opening = false;
+    trigger.addEventListener("click", function () {
+      if (opening || box.classList.contains("is-open")) return;
+      opening = true;
+      box.classList.add("is-opening");
+
+      window.setTimeout(function () {
+        box.classList.remove("is-opening");
+        box.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+        reveal.hidden = false;
+      }, 520);
+    });
+  }
+
   function init() {
     initDataLayer();
     var attribution = loadAttribution();
     decorateWhatsAppLinks(attribution);
     bindTrackingClicks(attribution);
     initLightbox();
+    initXmasGift();
     logDebug("Inicializado correctamente", { attribution: attribution });
   }
 
