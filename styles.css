@@ -557,9 +557,14 @@ a {
 .xmas-meta {
   margin: 0;
   min-width: 0;
-  font-size: 0.77rem;
+  font-size: 0.73rem;
   line-height: 1.25;
   color: var(--xmas-muted);
+}
+
+.xmas-meta strong {
+  color: var(--xmas-ivory);
+  font-weight: 600;
 }
 
 .xmas-cta {
