@@ -299,18 +299,46 @@
     }
 
     var opening = false;
-    trigger.addEventListener("click", function () {
+    var autoTimer = null;
+    var reducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function finishOpen() {
+      box.classList.remove("is-opening");
+      box.classList.add("is-open");
+      trigger.setAttribute("aria-expanded", "true");
+      trigger.setAttribute("aria-hidden", "true");
+      trigger.tabIndex = -1;
+      reveal.setAttribute("aria-hidden", "false");
+      var cta = reveal.querySelector(".xmas-cta");
+      if (cta) cta.removeAttribute("tabindex");
+    }
+
+    function openGift(isAuto) {
       if (opening || box.classList.contains("is-open")) return;
       opening = true;
-      box.classList.add("is-opening");
+      if (autoTimer) {
+        window.clearTimeout(autoTimer);
+        autoTimer = null;
+      }
 
-      window.setTimeout(function () {
-        box.classList.remove("is-opening");
-        box.classList.add("is-open");
-        trigger.setAttribute("aria-expanded", "true");
-        reveal.hidden = false;
-      }, 520);
+      if (reducedMotion) {
+        finishOpen();
+        return;
+      }
+
+      box.classList.add("is-opening");
+      window.setTimeout(finishOpen, 540);
+    }
+
+    trigger.addEventListener("click", function () {
+      openGift(false);
     });
+
+    autoTimer = window.setTimeout(function () {
+      openGift(true);
+    }, 1400);
   }
 
   function init() {

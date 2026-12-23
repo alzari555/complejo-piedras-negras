@@ -151,7 +151,7 @@ a {
 
 /* Hero */
 .hero {
-  padding: 18px 0 28px;
+  padding: 14px 0 20px;
 }
 
 .hero-grid {
@@ -177,7 +177,7 @@ a {
 }
 
 .hero-lead {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-size: 0.99rem;
   line-height: 1.56;
   color: var(--text);
@@ -192,7 +192,8 @@ a {
 
 /* Navidad Interactive Gift Box */
 .xmas-promo {
-  margin: 0 0 14px;
+  display: grid;
+  margin: 0 0 12px;
   padding: 0;
   background: linear-gradient(135deg, #86211c 0%, #5e1512 100%);
   color: var(--xmas-ivory);
@@ -204,12 +205,14 @@ a {
 }
 
 .xmas-gift-trigger {
+  grid-area: 1 / 1;
+  align-self: stretch;
   position: relative;
   width: 100%;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 14px;
+  padding: 10px 14px;
   background: transparent;
   color: inherit;
   border: 0;
@@ -218,7 +221,7 @@ a {
   text-align: left;
   cursor: pointer;
   overflow: hidden;
-  transition: background-color 0.15s ease, transform 0.12s ease;
+  transition: background-color 0.15s ease, transform 0.12s ease, opacity 0.22s ease;
 }
 
 .xmas-promo.is-opening .xmas-gift-trigger {
@@ -256,7 +259,9 @@ a {
 }
 
 .xmas-promo.is-open .xmas-gift-trigger {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .xmas-gift-stage {
@@ -408,14 +413,17 @@ a {
 }
 
 .xmas-reveal {
-  padding: 13px 14px 14px;
-}
-
-.xmas-reveal[hidden] {
-  display: none;
+  grid-area: 1 / 1;
+  padding: 9px 12px 10px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .xmas-promo.is-open .xmas-reveal {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
   animation: xmas-reveal-in 300ms ease-out;
 }
 
@@ -444,6 +452,7 @@ a {
 
 /* Navidad Sold-Out State (PROMO_NAVIDAD_ACTIVA = false) */
 .xmas-promo.is-sold-out {
+  display: block;
   background: var(--surface);
   color: var(--text-muted);
   border-color: var(--rule-strong);
@@ -495,8 +504,8 @@ a {
   margin: 0 0 5px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.74rem;
+  gap: 5px;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -511,10 +520,10 @@ a {
 .xmas-offers {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0 0 8px;
+  gap: 6px;
+  margin: 0 0 6px;
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   line-height: 1.25;
   color: var(--xmas-ivory);
 }
@@ -524,7 +533,7 @@ a {
   align-items: baseline;
   justify-content: center;
   gap: 4px;
-  padding: 6px 8px;
+  padding: 4px 6px;
   border: 1px solid rgba(243, 207, 122, 0.45);
   background: rgba(0, 0, 0, 0.16);
   border-radius: 3px;
@@ -533,25 +542,36 @@ a {
 
 .xmas-offer-item strong {
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   color: var(--xmas-gold);
   font-weight: 600;
 }
 
+.xmas-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .xmas-meta {
-  margin: 0 0 8px;
-  font-size: 0.84rem;
-  line-height: 1.4;
+  margin: 0;
+  min-width: 0;
+  font-size: 0.77rem;
+  line-height: 1.25;
   color: var(--xmas-muted);
 }
 
 .xmas-cta {
-  display: block;
-  width: 100%;
-  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: auto;
+  padding: 6px 11px;
   background: var(--xmas-gold);
   color: #4a110e;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-align: center;
   text-decoration: none;
@@ -648,7 +668,7 @@ a {
 }
 
 .hero-contact-note {
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   font-size: 0.85rem;
   color: var(--text-muted);
 }
@@ -660,7 +680,7 @@ a {
 
 /* Editorial Sections */
 .section {
-  padding: 40px 0;
+  padding: 32px 0;
   border-top: 1px solid var(--rule);
   scroll-margin-top: 56px;
 }
