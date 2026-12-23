@@ -149,12 +149,37 @@
         logDebug("gtag Google Ads conversion (Booking)", TRACKING_CONFIG.bookingConversionLabel);
       }
     }
+
+    if (typeof window.clarity === "function") {
+      try {
+        window.clarity("event", eventName);
+        if (eventName === "xmas_gift_open") {
+          window.clarity("set", "xmas_gift_opened", "true");
+        }
+        if (eventName === "whatsapp_click" && payload && payload.placement === "xmas_promo") {
+          window.clarity("event", "xmas_whatsapp_click");
+          window.clarity("set", "xmas_whatsapp_clicked", "true");
+        }
+        if (eventName === "whatsapp_click" && payload && payload.placement) {
+          window.clarity("set", "wa_placement", payload.placement);
+        }
+      } catch (e) {
+        // Ignorar errores si Clarity está bloqueado
+      }
+    }
   }
 
   function bindTrackingClicks(attribution) {
     var trackedElements = document.querySelectorAll("[data-track]");
     trackedElements.forEach(function (el) {
       el.addEventListener("click", function () {
+        if (
+          el.classList.contains("xmas-gift-trigger") &&
+          el.parentElement &&
+          (el.parentElement.classList.contains("is-opening") || el.parentElement.classList.contains("is-open"))
+        ) {
+          return;
+        }
         var eventName = el.getAttribute("data-track") || "cta_click";
         var payload = {
           channel: el.getAttribute("data-channel") || "unknown",
@@ -247,6 +272,13 @@
     }
 
     var promoActive = window.PROMO_NAVIDAD_ACTIVA !== false && !previewSoldOut;
+    if (typeof window.clarity === "function") {
+      try {
+        window.clarity("set", "xmas_promo_seen", promoActive ? "active" : "sold_out");
+      } catch (e) {
+        // Ignorar errores si Clarity está bloqueado
+      }
+    }
     if (!promoActive) {
       box.classList.add("is-sold-out");
       if (soldOut) soldOut.hidden = false;
