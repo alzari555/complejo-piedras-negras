@@ -153,13 +153,6 @@
     if (typeof window.clarity === "function") {
       try {
         window.clarity("event", eventName);
-        if (eventName === "xmas_gift_open") {
-          window.clarity("set", "xmas_gift_opened", "true");
-        }
-        if (eventName === "whatsapp_click" && payload && payload.placement === "xmas_promo") {
-          window.clarity("event", "xmas_whatsapp_click");
-          window.clarity("set", "xmas_whatsapp_clicked", "true");
-        }
         if (eventName === "whatsapp_click" && payload && payload.placement) {
           window.clarity("set", "wa_placement", payload.placement);
         }
@@ -173,13 +166,6 @@
     var trackedElements = document.querySelectorAll("[data-track]");
     trackedElements.forEach(function (el) {
       el.addEventListener("click", function () {
-        if (
-          el.classList.contains("xmas-gift-trigger") &&
-          el.parentElement &&
-          (el.parentElement.classList.contains("is-opening") || el.parentElement.classList.contains("is-open"))
-        ) {
-          return;
-        }
         var eventName = el.getAttribute("data-track") || "cta_click";
         var payload = {
           channel: el.getAttribute("data-channel") || "unknown",
@@ -255,99 +241,12 @@
     });
   }
 
-  function initXmasGift() {
-    var box = document.getElementById("xmas-gift");
-    if (!box) return;
-
-    var trigger = box.querySelector(".xmas-gift-trigger");
-    var reveal = document.getElementById("xmas-gift-reveal");
-    var soldOut = document.getElementById("xmas-gift-soldout");
-    if (!trigger || !reveal) return;
-
-    var previewSoldOut = false;
-    try {
-      previewSoldOut = new URLSearchParams(window.location.search).get("navidad") === "0";
-    } catch (e) {
-      previewSoldOut = false;
-    }
-
-    var promoActive = window.PROMO_NAVIDAD_ACTIVA !== false && !previewSoldOut;
-    if (typeof window.clarity === "function") {
-      try {
-        window.clarity("set", "xmas_promo_seen", promoActive ? "active" : "sold_out");
-      } catch (e) {
-        // Ignorar errores si Clarity está bloqueado
-      }
-    }
-    if (!promoActive) {
-      box.classList.add("is-sold-out");
-      if (soldOut) soldOut.hidden = false;
-
-      var xmasTags = document.querySelectorAll(".rate-tag-xmas");
-      xmasTags.forEach(function (tag) {
-        tag.className = "rate-tag rate-tag-muted";
-        tag.textContent = "Navidad completa";
-      });
-
-      var footnote = document.querySelector(".rates-footnote-xmas");
-      if (footnote) {
-        footnote.classList.add("is-sold-out");
-        var closedLabel = footnote.querySelector(".xmas-footnote-closed");
-        if (closedLabel) closedLabel.hidden = false;
-      }
-      return;
-    }
-
-    var opening = false;
-    var autoTimer = null;
-    var reducedMotion =
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function finishOpen() {
-      box.classList.remove("is-opening");
-      box.classList.add("is-open");
-      trigger.setAttribute("aria-expanded", "true");
-      trigger.setAttribute("aria-hidden", "true");
-      trigger.tabIndex = -1;
-      reveal.setAttribute("aria-hidden", "false");
-      var cta = reveal.querySelector(".xmas-cta");
-      if (cta) cta.removeAttribute("tabindex");
-    }
-
-    function openGift(isAuto) {
-      if (opening || box.classList.contains("is-open")) return;
-      opening = true;
-      if (autoTimer) {
-        window.clearTimeout(autoTimer);
-        autoTimer = null;
-      }
-
-      if (reducedMotion) {
-        finishOpen();
-        return;
-      }
-
-      box.classList.add("is-opening");
-      window.setTimeout(finishOpen, 540);
-    }
-
-    trigger.addEventListener("click", function () {
-      openGift(false);
-    });
-
-    autoTimer = window.setTimeout(function () {
-      openGift(true);
-    }, 1400);
-  }
-
   function init() {
     initDataLayer();
     var attribution = loadAttribution();
     decorateWhatsAppLinks(attribution);
     bindTrackingClicks(attribution);
     initLightbox();
-    initXmasGift();
     logDebug("Inicializado correctamente", { attribution: attribution });
   }
 
